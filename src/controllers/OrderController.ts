@@ -3,9 +3,9 @@ import { Request, Response } from "express";
 import Restaurant, { MenuItemType } from "../models/restaurant";
 import Order from "../models/order";
 
-const STRIPE = new Stripe(process.env.STRIPE_API_KEY || "sk_test_51QbnIqK3nRzNHgMgsSX69asAiioql93AhUclyPqomYHLAdangExECCgMPljjnuehiMT8cjb34B87jhCI4HOn42CX00TvJovgFX" as string);
+const STRIPE = new Stripe(process.env.STRIPE_API_KEY  as string);
 const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173" as string;
-const STRIPE_ENDPOINT_SECRET = process.env.STRIPE_WEBHOOK_SECRET || "whsec_6059b5fe6f94c35938e209550de216d3943c9a757829244fe4de2d9ee8c3939e" as string;
+const STRIPE_ENDPOINT_SECRET = process.env.STRIPE_WEBHOOK_SECRET  as string;
 
 const getMyOrders = async (req: Request, res: Response) => {
   try {
